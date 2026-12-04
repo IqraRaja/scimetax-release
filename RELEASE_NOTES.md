@@ -38,11 +38,13 @@ platforms are verified.
   evaluation. In-container Ollama runs on the CPU and is slow.
 - Single local user; no accounts.
 
-## Licensing note (important before sharing)
+## Licensing
 
-The backend bundles **PyMuPDF**, which is **AGPL-3.0** (or a paid Artifex licence). Distributing a
-closed-source application that includes it has obligations — see **LICENSES.md** — to resolve before
-sharing this package beyond your own use.
+No AGPL or GPL components are shipped. The former AGPL dependency (PyMuPDF) has been replaced with
+permissively licensed libraries (pdfplumber, pypdfium2, Pillow, ReportLab). All backend and shipped
+frontend dependencies were reviewed and are permissive (MIT/BSD/Apache/MPL-2.0/PSF/HPND). See
+**LICENSES.md** for the inventory. The Qwen2.5 model weights (downloaded separately for Live
+Extraction) carry their own community licence — review it before any non-personal use.
 
 ## Not included
 

@@ -20,9 +20,6 @@ Your documents never leave your computer. No cloud service and no API key are us
 
 ## Quick start
 
-> First obtain the application images — see **GET_IMAGES.md**. They are not stored in this
-> repository because of their size.
-
 1. Install **Docker Desktop** (Windows, macOS) or **Docker Engine** (Linux). See INSTALLATION.md.
 2. Unpack this package.
 3. Start it:
