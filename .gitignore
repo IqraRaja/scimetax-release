@@ -1,0 +1,4 @@
+# Image files are distributed via GitHub Releases, not tracked in git.
+images/
+.env
+*.tar
