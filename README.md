@@ -32,8 +32,16 @@ Your documents never leave your computer. No cloud service and no API key are us
    - **Windows:** `.\stop.ps1`
    - **macOS / Linux:** `./stop.sh`
 
-Full instructions: **INSTALLATION.md**. Problems: **TROUBLESHOOTING.md**. What is in this release:
-**RELEASE_NOTES.md**.
+## Documentation
+
+- **[QUICK_START.md](QUICK_START.md)** — concise installation and first-use guide.
+- **[USER_MANUAL.md](USER_MANUAL.md)** — the complete user manual (also as **[USER_MANUAL.pdf](USER_MANUAL.pdf)**).
+- **[SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md)** — hardware, software and operating-system prerequisites.
+- **[INSTALLATION.md](INSTALLATION.md)** — detailed installation and startup.
+- **[GET_IMAGES.md](GET_IMAGES.md)** — how to obtain and verify the application image archives.
+- **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** — common problems and fixes.
+- **[RELEASE_NOTES.md](RELEASE_NOTES.md)** — what is in this release and its testing status.
+- **[LICENSES.md](LICENSES.md)** — third-party licences.
 
 ## What is in the package
 
@@ -43,7 +51,11 @@ docker-compose.yml     how the two services run
 start.sh / start.ps1   start (add --with-ollama / -WithOllama to run Ollama in a container)
 stop.sh  / stop.ps1    stop (add --clean / -Clean to also delete stored data)
 images/                the application images as .tar files, with SHA256SUMS.txt
-INSTALLATION.md, TROUBLESHOOTING.md, RELEASE_NOTES.md, LICENSES.md
+QUICK_START.md         concise install and first-use guide
+USER_MANUAL.md         complete user manual  (USER_MANUAL.pdf = PDF version)
+SYSTEM_REQUIREMENTS.md hardware, software and OS prerequisites
+docs/img/              screenshots used by the manual
+INSTALLATION.md, GET_IMAGES.md, TROUBLESHOOTING.md, RELEASE_NOTES.md, LICENSES.md
 ```
 
 The application runs as two containers: a **frontend** (the web interface) and a **backend** (the
