@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start Scientific Metadata Studio (macOS and Linux).
+# Start SciMetaX (macOS and Linux).
 #   ./start.sh                 start the application
 #   ./start.sh --with-ollama   also start Ollama in a container (slower; CPU only)
 set -euo pipefail
@@ -13,7 +13,7 @@ fi
 [ -f .env ] || { cp .env.example .env; echo "Created .env from .env.example."; }
 
 # Load the images from the bundled tar files on first run.
-if ! docker image inspect scientific-metadata-studio-backend:1.0.0 >/dev/null 2>&1; then
+if ! docker image inspect scimetax-backend:1.0.0 >/dev/null 2>&1; then
   for t in images/*.tar; do [ -e "$t" ] && { echo "Loading $t ..."; docker load -i "$t"; }; done
 fi
 
@@ -32,5 +32,5 @@ if [ "${1:-}" = "--with-ollama" ]; then
   docker compose exec -T ollama ollama pull qwen2.5:3b || true
 fi
 echo
-echo "Scientific Metadata Studio is starting at:  http://127.0.0.1:${PORT}"
+echo "SciMetaX is starting at:  http://127.0.0.1:${PORT}"
 echo "Stop it with:  ./stop.sh"

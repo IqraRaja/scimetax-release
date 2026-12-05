@@ -1,4 +1,6 @@
-# Scientific Metadata Studio — local application
+# SciMetaX — local application
+
+_Scientific Metadata Extraction & Mapping — an LLM-powered platform for scientific metadata extraction, mapping, verification and validation._
 
 Evidence-aware extraction, validation and schema mapping of materials-science metadata from
 scientific papers, using a **local** language model. This package runs the application on your own

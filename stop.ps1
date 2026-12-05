@@ -1,4 +1,4 @@
-# Stop Scientific Metadata Studio (Windows, PowerShell).
+# Stop SciMetaX (Windows, PowerShell).
 #   .\stop.ps1            stop the application (your stored documents and results are kept)
 #   .\stop.ps1 -Clean     stop and delete all stored data and downloaded models
 param([switch]$Clean)

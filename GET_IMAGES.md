@@ -1,6 +1,6 @@
 # Getting the application images
 
-This repository holds the files to run Scientific Metadata Studio, but not the application images
+This repository holds the files to run SciMetaX, but not the application images
 themselves (they are large). Obtain them in one of two ways; the start scripts then run them.
 
 ## Option 1 — download the image files from the Release (no registry login)

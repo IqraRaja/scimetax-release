@@ -1,12 +1,12 @@
-# Scientific Metadata Studio: local application (Docker Compose).
+# SciMetaX: local application (Docker Compose).
 # Start and stop with the scripts in this folder (start.sh / start.ps1, stop.sh / stop.ps1).
 # Settings: copy .env.example to .env (the start scripts do this on first run).
 
-name: scientific-metadata-studio
+name: scimetax
 
 services:
   backend:
-    image: scientific-metadata-studio-backend:${SMS_VERSION:-1.0.0}
+    image: scimetax-backend:${SMS_VERSION:-1.0.0}
     environment:
       SMS_OLLAMA_URL: ${SMS_OLLAMA_URL:-http://host.docker.internal:11434/api/chat}
       SMS_DEFAULT_MODEL: ${SMS_DEFAULT_MODEL:-qwen2.5:3b}
@@ -23,7 +23,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: scientific-metadata-studio-frontend:${SMS_VERSION:-1.0.0}
+    image: scimetax-frontend:${SMS_VERSION:-1.0.0}
     depends_on:
       backend:
         condition: service_healthy

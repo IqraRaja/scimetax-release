@@ -1,4 +1,4 @@
-# Start Scientific Metadata Studio (Windows, PowerShell).
+# Start SciMetaX (Windows, PowerShell).
 #   .\start.ps1                 start the application
 #   .\start.ps1 -WithOllama     also start Ollama in a container (slower; CPU only)
 param([switch]$WithOllama)
@@ -13,7 +13,7 @@ if ($LASTEXITCODE -ne 0) {
 
 if (-not (Test-Path ".env")) { Copy-Item ".env.example" ".env"; Write-Host "Created .env from .env.example." }
 
-docker image inspect scientific-metadata-studio-backend:1.0.0 *> $null
+docker image inspect scimetax-backend:1.0.0 *> $null
 if ($LASTEXITCODE -ne 0) {
   Get-ChildItem -Path "images" -Filter *.tar -ErrorAction SilentlyContinue | ForEach-Object {
     Write-Host "Loading $($_.FullName) ..."; docker load -i $_.FullName
@@ -31,5 +31,5 @@ if ($WithOllama) {
   docker compose exec -T ollama ollama pull qwen2.5:3b
 }
 Write-Host ""
-Write-Host "Scientific Metadata Studio is starting at:  http://127.0.0.1:$port"
+Write-Host "SciMetaX is starting at:  http://127.0.0.1:$port"
 Write-Host "Stop it with:  .\stop.ps1"

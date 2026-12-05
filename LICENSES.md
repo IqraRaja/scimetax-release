@@ -1,7 +1,7 @@
 # Third-party components and licences
 
 This package bundles open-source components. They keep their own licences, summarised below. The
-Scientific Metadata Studio application code itself is not open-source and is not included as source.
+SciMetaX application code itself is not open-source and is not included as source.
 
 ## Licensing status: resolved — no copyleft in the shipped product
 

@@ -1,6 +1,6 @@
 # Installation and startup
 
-Scientific Metadata Studio runs on your computer inside Docker containers. You need Docker, and —
+SciMetaX runs on your computer inside Docker containers. You need Docker, and —
 only for extracting your own documents — Ollama.
 
 ## 1. Install Docker
@@ -49,7 +49,7 @@ This needs a local model. Choose one:
    ```
    ollama pull qwen2.5:3b
    ```
-3. Make sure Ollama is running, then start Scientific Metadata Studio normally. The default `.env`
+3. Make sure Ollama is running, then start SciMetaX normally. The default `.env`
    is already set to reach the Ollama on your computer.
 4. In the application use **New Extraction**, upload a PDF or TXT file and run it.
 
@@ -77,7 +77,7 @@ a Docker volume and is kept across updates (unless you stopped with `--clean`).
 ## Where your data is kept
 
 Uploaded documents, results, review and mapping decisions are stored in a Docker **volume** named
-`scientific-metadata-studio_sms-data`, on your computer only. Nothing is sent anywhere.
+`scimetax_sms-data`, on your computer only. Nothing is sent anywhere.
 
 ## Supported systems
 
