@@ -1,29 +1,39 @@
-# Getting the application images
+# Images and packages (for maintainers)
 
-This repository holds the files to run SciMetaX, but not the application images
-themselves (they are large). Obtain them in one of two ways; the start scripts then run them.
+End users do **not** need this file. They download one ready-to-run package and run the start script;
+the application images are already inside it. See **README.md** and **QUICK_START.md**.
 
-## Option 1 — download the image files from the Release (no registry login)
+This source-free repository tracks only the scripts, `docker-compose.yml` and documentation. The
+large application image `.tar` files are **not** committed to git (see `.gitignore`). They are
+delivered to users in two ways, both produced from the same build:
 
-1. Open this repository's **Releases** page on GitHub and download, from the latest release:
-   - `backend-1.0.0-<arch>.tar`
-   - `frontend-1.0.0-<arch>.tar`
-   - `SHA256SUMS.txt`
-   where `<arch>` is `arm64` for Apple Silicon Macs, or `amd64` for Windows, Linux and Intel Macs.
-2. Put both `.tar` files and `SHA256SUMS.txt` in an `images/` folder next to `docker-compose.yml`.
-3. (Optional) verify them: `cd images && shasum -a 256 -c SHA256SUMS.txt`
-4. Start the application (the start script loads the images on first run). See INSTALLATION.md.
+## The two download packages (what users get)
 
-## Option 2 — pull from the private container registry (GitHub Packages)
+Each package is a self-contained ZIP that includes its two images, the compose file, the start/stop
+scripts and the documentation:
 
-If the images are published to GitHub Container Registry for this repository:
+| Package | Contains images (in `images/`) | `SMS_VERSION` in `.env.example` |
+|---|---|---|
+| `SciMetaX-1.0.0-AppleSilicon.zip` | `backend-1.0.0-arm64.tar`, `frontend-1.0.0-arm64.tar` | `1.0.0` |
+| `SciMetaX-1.0.0-Windows-Intel.zip` | `backend-1.0.0-amd64.tar`, `frontend-1.0.0-amd64.tar` | `1.0.0-amd64` |
 
-```bash
-# one-time: log in with a GitHub token that has read:packages
-echo <YOUR_TOKEN> | docker login ghcr.io -u <your-github-username> --password-stdin
+The arm64 images are tagged `scimetax-*:1.0.0`; the amd64 images are tagged `scimetax-*:1.0.0-amd64`.
+Each package's `.env.example` sets `SMS_VERSION` so the identical `docker-compose.yml` resolves to the
+images that ship in that package. The start script loads whatever `.tar` files are in `images/`, so
+users never select an architecture or an image file.
 
-# edit docker-compose.yml image lines to the ghcr.io names, or use the provided compose override,
-# then start normally; Docker pulls the right architecture automatically.
-```
+Every package ships an `images/SHA256SUMS.txt` for its two tars, and each ZIP has its own SHA-256
+published alongside it on the Releases page.
 
-Your administrator will tell you which option applies.
+## Rebuilding the packages
+
+Run `build-packages.sh` (kept with the build tooling, not in this repo). It stages this repository's
+tracked files, drops the two tars and a per-package `.env.example` into each staging folder, and
+produces the two ZIPs plus a `SHA256SUMS.txt` for them.
+
+## Alternative — private container registry (optional)
+
+If the images are ever published to a private registry (e.g. GitHub Container Registry), edit the
+`image:` lines in `docker-compose.yml` to the registry names and `docker login` before starting;
+Docker then pulls the right architecture automatically. The packaged `.tar` workflow above needs no
+registry and no login.

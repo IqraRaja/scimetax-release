@@ -2,60 +2,59 @@
 
 **SciMetaX — Scientific Metadata Extraction & Mapping · version 1.0.0**
 
-Get SciMetaX running and try it in a few minutes. For full details see **USER_MANUAL.md**; for
-prerequisites see **SYSTEM_REQUIREMENTS.md**.
+Three steps to run SciMetaX and try it. For full detail see **USER_MANUAL.md**; for prerequisites see
+**SYSTEM_REQUIREMENTS.md**.
+
+> SciMetaX runs inside **Docker**. Docker Desktop is required — SciMetaX does **not** run without it.
 
 ---
 
-## Step 1 — Install Docker
+## Step 1 — Install Docker and download your package
 
-Install and start Docker, then wait until it reports that it is running.
+**Install Docker, start it, and wait until it says it is running.**
 
-- **Windows 10/11:** Docker Desktop (it sets up WSL 2 automatically).
-- **macOS (Apple Silicon or Intel):** Docker Desktop for your chip.
+- **Windows 10/11:** [Docker Desktop](https://docs.docker.com/get-docker/) (it sets up WSL 2 automatically).
+- **macOS (Apple Silicon or Intel):** [Docker Desktop](https://docs.docker.com/get-docker/) for your chip.
 - **Ubuntu / Linux:** Docker Engine + the Docker Compose plugin.
 
-## Step 2 — Get the application images
+**Download the one package for your computer** (from the Releases page):
 
-The package folder contains the scripts and `docker-compose.yml`, but not the large image archives.
-Obtain the two `.tar` files for your computer and `SHA256SUMS.txt` (see **GET_IMAGES.md**), and place
-them in an `images/` folder next to `docker-compose.yml`:
+| Your computer | Package |
+|---|---|
+| Apple Silicon Mac (M1–M4) | `SciMetaX-1.0.0-AppleSilicon.zip` |
+| Windows / Linux / Intel Mac | `SciMetaX-1.0.0-Windows-Intel.zip` |
 
-- **Apple Silicon Mac:** `backend-1.0.0-arm64.tar`, `frontend-1.0.0-arm64.tar`
-- **Windows / Linux / Intel Mac:** `backend-1.0.0-amd64.tar`, `frontend-1.0.0-amd64.tar`
+Not sure? On a Mac: Apple menu → **About This Mac**. "Apple M…" is Apple Silicon; "Intel" uses the
+Windows/Intel package. The package already contains the application — you do **not** download any
+image files separately.
 
-Optional but recommended — verify them:
+## Step 2 — Unzip and start
 
-```
-cd images
-shasum -a 256 -c SHA256SUMS.txt
-```
+Unzip the package to any folder you can write to, then:
 
-## Step 3 — Start SciMetaX
+- **Windows:** double-click **`start.bat`**.
+  (If Windows SmartScreen warns about the script, choose *More info → Run anyway*.)
+- **macOS / Linux:** open a terminal in the folder and run **`./start.sh`**.
 
-Open a terminal in the package folder and run:
+The first start loads the application (about a minute). When it finishes it prints the address and
+opens your browser.
 
-- **Windows (PowerShell):** `.\start.ps1`
-  If scripts are blocked, run once in the same window:
-  `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then start again.
-- **macOS / Linux:** `./start.sh`
+> Advanced (Windows): instead of `start.bat` you can run `.\start.ps1` in PowerShell. If scripts are
+> blocked, run once in the same window: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
-On the first run the script creates `.env` from `.env.example` and loads the images from
-`images/*.tar` (about a minute). When it finishes it prints the address.
+## Step 3 — Open it and try Demo Mode
 
-## Step 4 — Open it in your browser
+Your browser opens at **http://127.0.0.1:3000** (open it yourself if it does not).
 
-Open **http://127.0.0.1:3000**.
+In the sidebar open **Demo Mode**, click **Load the demo**, then **Start the tour**. This loads two
+synthetic documents with recorded, verified results. No Ollama is required — it is the fastest way to
+see the whole workflow.
 
 To use a different port, edit `SMS_PORT` in `.env` and start again.
 
-## Step 5 — Try Demo Mode (no model needed)
+---
 
-In the sidebar open **Demo Mode**, click **Load the demo**, then **Start the tour**. This loads two
-synthetic documents and their recorded, verified results. No Ollama is required — it is the fastest
-way to see the whole workflow.
-
-## Step 6 (optional) — Live Extraction on your own documents
+## Optional — Live Extraction on your own documents
 
 This needs a local model.
 
@@ -66,14 +65,14 @@ This needs a local model.
 4. Open **New Extraction**, upload a **text-based PDF or TXT** file, choose a profile, and run it.
 
 No Ollama installed? Start with the in-container model instead:
-`./start.sh --with-ollama` (macOS/Linux) or `.\start.ps1 -WithOllama` (Windows). It downloads the
+`./start.sh --with-ollama` (macOS/Linux) or `start.bat --with-ollama` (Windows). It downloads the
 model on first run and runs it on the CPU (slower).
 
-## Step 7 — Stop it
+## Stopping
 
-- **Windows:** `.\stop.ps1` — **macOS / Linux:** `./stop.sh`
+- **Windows:** double-click **`stop.bat`** — **macOS / Linux:** run **`./stop.sh`**.
   Your uploaded documents and results are kept.
-- Add `--clean` (or `-Clean` on Windows) to also delete all stored data and any downloaded model.
+- Add `--clean` to also delete all stored data and any downloaded model.
 
 ---
 

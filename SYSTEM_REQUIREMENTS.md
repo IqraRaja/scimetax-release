@@ -25,8 +25,10 @@ Demo Mode works without a language model. Live Extraction Mode needs a local Oll
 
 ## 2. Operating systems and testing status
 
-SciMetaX is shipped as Docker images for two processor architectures. Download the archives that
-match your computer: **arm64** for Apple Silicon Macs, **amd64** for Windows, Linux and Intel Macs.
+SciMetaX is shipped as two ready-to-run packages. Download the single package that matches your
+computer — the **Apple Silicon** package for Apple Silicon Macs, or the **Windows/Intel** package for
+Windows, Linux and Intel Macs. Each package already contains the right application images; you do not
+choose image files yourself.
 
 The table below is honest about what has actually been tested. "Verified on a physical machine"
 means the release archives were installed and run on real hardware. "Emulated only" means the images
@@ -34,12 +36,12 @@ were built and architecture-checked, and the application was smoke-tested on an 
 running the x86-64 images under CPU emulation (Rosetta/QEMU) — **not** on a real Windows, Linux or
 Intel machine.
 
-| Operating system | Image to use | Testing status |
+| Operating system | Package to use | Testing status |
 |---|---|---|
-| macOS Apple Silicon (M1–M4) | arm64 | **Verified on a physical machine.** Full clean install from the archives, Demo Mode, Live Extraction, rendering, highlighting, search and all four exports. |
-| Windows 10 / 11 (x86-64) | amd64 | **Built and architecture-verified; tested under emulation only.** Not yet verified on a real Windows machine. |
-| Ubuntu / Linux (x86-64) | amd64 | **Built and architecture-verified; tested under emulation only.** Not yet verified on real Linux hardware. On plain Docker Engine (not Docker Desktop) use the in-container Ollama option. |
-| macOS Intel (x86-64) | amd64 | **Not verified.** No Intel Mac was available for testing. |
+| macOS Apple Silicon (M1–M4) | Apple Silicon | **Verified on a physical machine.** Full clean install from the package, Demo Mode, Live Extraction, rendering, highlighting, search and all four exports. |
+| Windows 10 / 11 (x86-64) | Windows/Intel | **Built and architecture-verified; tested under emulation only.** Not yet verified on a real Windows machine. |
+| Ubuntu / Linux (x86-64) | Windows/Intel | **Built and architecture-verified; tested under emulation only.** Not yet verified on real Linux hardware. On plain Docker Engine (not Docker Desktop) use the in-container Ollama option. |
+| macOS Intel (x86-64) | Windows/Intel | **Not verified.** No Intel Mac was available for testing. |
 
 If you run SciMetaX on Windows, Linux or an Intel Mac, please treat it as unverified and report
 anything that does not work.

@@ -20,7 +20,7 @@ Version 1.0.0
 3. Supported operating systems and testing status
 4. System requirements
 5. Installing Docker
-6. Getting and verifying the image archives
+6. Downloading and verifying your package
 7. Installing and starting SciMetaX
 8. Opening SciMetaX in your browser
 9. The interface at a glance
@@ -94,15 +94,16 @@ the same verification, mapping and export logic.
 
 ## 3. Supported operating systems and testing status
 
-SciMetaX ships as Docker images for two architectures. Use **arm64** on Apple Silicon Macs and
-**amd64** on Windows, Linux and Intel Macs.
+SciMetaX ships as two ready-to-run packages. Download the **Apple Silicon** package on Apple Silicon
+Macs and the **Windows/Intel** package on Windows, Linux and Intel Macs. Each package already
+contains the correct images (arm64 or amd64) — you never choose an image file.
 
-| Operating system | Image | Testing status |
+| Operating system | Package | Testing status |
 |---|---|---|
-| macOS Apple Silicon (M1–M4) | arm64 | **Verified on a physical machine** (full clean install and workflow). |
-| Windows 10 / 11 (x86-64) | amd64 | **Built and architecture-verified; tested under emulation only.** Not verified on real Windows hardware. |
-| Ubuntu / Linux (x86-64) | amd64 | **Built and architecture-verified; tested under emulation only.** Not verified on real Linux hardware. |
-| macOS Intel (x86-64) | amd64 | **Not verified** (no Intel Mac was available). |
+| macOS Apple Silicon (M1–M4) | Apple Silicon | **Verified on a physical machine** (full clean install and workflow). |
+| Windows 10 / 11 (x86-64) | Windows/Intel | **Built and architecture-verified; tested under emulation only.** Not verified on real Windows hardware. |
+| Ubuntu / Linux (x86-64) | Windows/Intel | **Built and architecture-verified; tested under emulation only.** Not verified on real Linux hardware. |
+| macOS Intel (x86-64) | Windows/Intel | **Not verified** (no Intel Mac was available). |
 
 **Honest note on amd64.** The x86-64 (amd64) images were built and their architecture confirmed, and
 the application was smoke-tested on an Apple Silicon Mac running those images under CPU emulation
@@ -135,24 +136,31 @@ is unavailable — use the in-container Ollama option (section 11, Option B).
 
 ---
 
-## 6. Getting and verifying the image archives
+## 6. Downloading and verifying your package
 
-The package folder contains the scripts, `docker-compose.yml` and documentation, but **not** the
-large application images. Obtain them as described in **GET_IMAGES.md**. In short:
+Download the single package for your computer (from the Releases page):
 
-1. Download the two `.tar` files for your architecture and `SHA256SUMS.txt`:
-   - Apple Silicon Mac: `backend-1.0.0-arm64.tar`, `frontend-1.0.0-arm64.tar`
-   - Windows / Linux / Intel Mac: `backend-1.0.0-amd64.tar`, `frontend-1.0.0-amd64.tar`
-2. Put both `.tar` files and `SHA256SUMS.txt` into an `images/` folder next to `docker-compose.yml`.
-3. (Recommended) verify their integrity:
-   ```
-   cd images
-   shasum -a 256 -c SHA256SUMS.txt
-   ```
-   Each file you have should report `OK`.
+- **Apple Silicon Mac:** `SciMetaX-1.0.0-AppleSilicon.zip`
+- **Windows / Linux / Intel Mac:** `SciMetaX-1.0.0-Windows-Intel.zip`
 
-The start script loads these archives into Docker automatically on the first run; you do not load
-them by hand.
+Each package already contains the two application images in its `images/` folder, so you do **not**
+download or load any image files separately.
+
+**Verify the download (recommended).** The Releases page lists a SHA-256 for each ZIP. Compare it:
+
+```
+# macOS / Linux
+shasum -a 256 SciMetaX-1.0.0-AppleSilicon.zip
+```
+```powershell
+# Windows (PowerShell)
+Get-FileHash .\SciMetaX-1.0.0-Windows-Intel.zip -Algorithm SHA256
+```
+
+The printed value should match the one on the Releases page. The package also contains
+`images/SHA256SUMS.txt`; after unpacking you can additionally run `cd images && shasum -a 256 -c
+SHA256SUMS.txt`, and each image should report `OK`. The start script loads these images into Docker
+automatically on the first run; you do not load them by hand.
 
 ---
 
@@ -160,10 +168,11 @@ them by hand.
 
 1. Make sure Docker is running.
 2. Unpack the package to a folder you can write to (avoid unusual characters in the path).
-3. Put the image archives in `images/` (section 6).
-4. Open a terminal in the package folder and run the start script:
+3. Start the application:
 
-   - **Windows (PowerShell):**
+   - **Windows:** double-click **`start.bat`**.
+     If Windows SmartScreen warns about it, choose *More info → Run anyway*.
+     Advanced alternative in PowerShell:
      ```powershell
      .\start.ps1
      ```
@@ -171,16 +180,18 @@ them by hand.
      ```powershell
      Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
      ```
-   - **macOS / Linux:**
+   - **macOS / Linux:** open a terminal in the folder and run:
      ```bash
      ./start.sh
      ```
 
-On the first start the script copies `.env.example` to `.env`, loads the images from `images/*.tar`
-(about a minute), starts the containers, and prints the address when the backend is healthy.
+The start script first checks that Docker is installed and running (and stops with a clear message if
+not). On the first start it then copies `.env.example` to `.env`, loads the images from `images/*.tar`
+(about a minute), starts the containers, prints the address when the backend is healthy, and opens
+your browser.
 
 To start the optional in-container model at the same time, add `--with-ollama`
-(macOS/Linux) or `-WithOllama` (Windows) — see section 11.
+(macOS/Linux) or `-WithOllama`/`--with-ollama` (Windows) — see section 11.
 
 ---
 
@@ -257,7 +268,7 @@ This runs the model on the CPU inside Docker. It is simpler but slower and uses 
 
 1. In `.env`, switch the Ollama line to the container one (the file explains both lines).
 2. Start with the model service:
-   - **Windows:** `.\start.ps1 -WithOllama`
+   - **Windows:** `start.bat --with-ollama` (or `.\start.ps1 -WithOllama`)
    - **macOS / Linux:** `./start.sh --with-ollama`
    The first start downloads the model into the container.
 
@@ -444,7 +455,7 @@ You can also **Preview** the JSON and Markdown before downloading.
 
 ### Stopping
 
-- **Windows:** `.\stop.ps1` — **macOS / Linux:** `./stop.sh`
+- **Windows:** double-click `stop.bat` (or `.\stop.ps1`) — **macOS / Linux:** `./stop.sh`
   Stops the application; your uploaded documents and results are **kept**.
 
 ### Restarting
@@ -459,12 +470,14 @@ in a Docker volume and is kept across updates (unless you stopped with `--clean`
 ### Uninstalling / starting over
 
 - Stop and **delete all stored data and any downloaded model**:
-  - **Windows:** `.\stop.ps1 -Clean`
+  - **Windows:** `stop.bat --clean` (or `.\stop.ps1 -Clean`)
   - **macOS / Linux:** `./stop.sh --clean`
 
   This cannot be undone.
-- To remove the application images as well, delete them in Docker (for example
-  `docker image rm scimetax-backend:1.0.0 scimetax-frontend:1.0.0`).
+- To remove the application images as well, delete them in Docker. The Apple Silicon package uses the
+  tag `1.0.0`; the Windows/Intel package uses `1.0.0-amd64`. For example:
+  `docker image rm scimetax-backend:1.0.0 scimetax-frontend:1.0.0` (Apple Silicon) or
+  `docker image rm scimetax-backend:1.0.0-amd64 scimetax-frontend:1.0.0-amd64` (Windows/Intel).
 
 ---
 
@@ -472,11 +485,12 @@ in a Docker volume and is kept across updates (unless you stopped with `--clean`
 
 | Problem | What to do |
 |---|---|
+| **"Docker is not installed"** | Install Docker Desktop (Windows/macOS) or Docker Engine (Linux) from https://docs.docker.com/get-docker/, start it, then run the start script again. SciMetaX does not run without Docker. |
 | **"Docker is not running"** | Start Docker Desktop (Windows/macOS) or the Docker service (Linux: `sudo systemctl start docker`) and wait until it reports running. On Linux, a permission error means you should add yourself to the `docker` group (`sudo usermod -aG docker $USER`) and log out and back in. |
-| **The start script is blocked on Windows** | In the same PowerShell window run once: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then run `.\start.ps1` again. |
+| **Windows warns about the start script, or it is blocked** | Use `start.bat` and, if SmartScreen warns, choose *More info → Run anyway*. If you use PowerShell (`.\start.ps1`) and it is blocked, run once in the same window: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then start again. |
 | **The page does not open / "connection refused"** | Wait a few seconds after the start script finishes (the first start is slowest). Check `docker compose ps` — both `backend` and `frontend` should be "Up" (backend "healthy"). Confirm you opened the port the script printed. |
 | **The port is already in use** | Edit `SMS_PORT` in `.env` (for example `3001`) and start again. |
-| **Checksums do not match** | Re-download the `.tar` files; a mismatch means a corrupted or incomplete download. |
+| **Checksums do not match** | Re-download the package; a mismatch means a corrupted or incomplete download. Compare the ZIP's SHA-256 against the Releases page, or run `shasum -a 256 -c SHA256SUMS.txt` inside `images/`. |
 | **Demo works, but my extraction fails / "Ollama unreachable"** | Live Extraction needs Ollama with `qwen2.5:3b`. Confirm `ollama list` shows the model and `.env` uses the `host.docker.internal` line; or start with `--with-ollama` for the in-container model. Check `http://127.0.0.1:<port>/api/health` for `ollama_reachable` and `default_model_installed`. |
 | **Extraction is very slow** | A 3B model on the CPU is slow, especially the in-container Ollama. Ollama installed directly (Option A) is faster. Only the first 18,000 characters are sent. |
 | **A PDF produces little or nothing** | The engine reads the PDF text layer and has no OCR. Scanned PDFs without text cannot be processed — use a text-based PDF or TXT. |

@@ -1,12 +1,18 @@
 # Troubleshooting
 
+## "Docker is not installed"
+SciMetaX needs Docker. Install **Docker Desktop** (Windows, macOS) or **Docker Engine** (Linux) from
+https://docs.docker.com/get-docker/, start it, wait until it reports running, then start SciMetaX
+again. SciMetaX does not run without Docker.
+
 ## "Docker is not running"
 Start Docker Desktop (Windows, macOS) or the Docker service (Linux: `sudo systemctl start docker`)
 and wait until it reports running. On Linux, if you get a permission error, add yourself to the
 `docker` group (`sudo usermod -aG docker $USER`) and log out and back in.
 
-## The start script is blocked on Windows
-PowerShell may block scripts. In the same window run once:
+## Windows warns about the start script, or it is blocked
+Use **`start.bat`** (double-click). If Windows SmartScreen warns, choose *More info → Run anyway*.
+If you prefer PowerShell (`.\start.ps1`) and it is blocked, run once in the same window:
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then run `.\start.ps1` again.
 
 ## The page does not open / "connection refused"

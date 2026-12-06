@@ -10,7 +10,26 @@ demonstration data. No source code is included.
 - Backend image: extraction engine + API, compiled to native modules with Nuitka (no `.py` source).
 - Frontend image: Next.js production standalone server (no TypeScript source, no source maps).
 - Two synthetic demonstration documents and their recorded model output.
-- `docker-compose.yml`, `.env.example`, start/stop scripts (macOS, Linux, Windows), documentation.
+- `docker-compose.yml`, `.env.example`, start/stop scripts (`start.sh`/`stop.sh` for macOS and Linux;
+  `start.bat`/`stop.bat` and `start.ps1`/`stop.ps1` for Windows), documentation.
+
+## Download packages
+
+SciMetaX 1.0.0 ships as two self-contained packages. A user downloads the one for their computer,
+unzips it and runs the start script — the images are already inside, so no image files are chosen or
+loaded by hand.
+
+| Package | For | Images included |
+|---|---|---|
+| `SciMetaX-1.0.0-AppleSilicon.zip` | Apple Silicon Macs (M1–M4) | arm64 backend + frontend |
+| `SciMetaX-1.0.0-Windows-Intel.zip` | Windows, Linux, Intel Mac | amd64 backend + frontend |
+
+SHA-256 of the two packages (built 2026-12-06):
+
+| Package | Size | SHA-256 |
+|---|---|---|
+| `SciMetaX-1.0.0-AppleSilicon.zip` | 163 MB (171,119,862 B) | `8da67d8c4ec5b57e6a9298e00e6a24693a98eed0e2bc3c8c94496dbfb4c3571c` |
+| `SciMetaX-1.0.0-Windows-Intel.zip` | 164 MB (171,483,156 B) | `3063187805131b45d2b74fa4b3cd3a65a436fef368c0024c2e4da840f908c6a0` |
 
 ## Features
 
@@ -54,6 +73,16 @@ platforms are verified on real hardware.
 - **Clean install (arm64, physical):** images removed, reloaded from the archives, checksums
   verified, full functional test passed, clean shutdown.
 - **amd64 (emulated):** functional smoke test passed under Rosetta.
+- **Download packages (2026-12-06):** both self-contained ZIPs assembled and re-tested from a clean
+  state (application images removed first).
+  - **Apple Silicon package (physical):** ZIP SHA-256 verified, unpacked, `images/SHA256SUMS.txt`
+    verified (both `OK`), `./start.sh` loaded the bundled images, both containers reported healthy,
+    the frontend served (title "SciMetaX"), `/api/health` returned `ok` with the model reachable, the
+    documents API and the two synthetic demo documents were present, and `./stop.sh` shut it down
+    cleanly. Run on real Apple Silicon hardware.
+  - **Windows/Intel package (emulated):** same sequence under CPU emulation on Apple Silicon — the
+    bundled `:1.0.0-amd64` images loaded, both containers reported healthy, and the frontend and
+    `/api/health` served correctly. **Not** run on physical Windows, Linux or Intel hardware.
 - **Package inspection:** backend image has no project `.py` source, no TypeScript, no PyMuPDF, and
   no dev dependencies (streamlit/httpx/nuitka/pytest absent); `/data` empty; only the base image's
   standard CA certificates present. Frontend image has no `.ts/.tsx`, zero source maps, no `.env`,

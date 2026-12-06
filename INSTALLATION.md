@@ -1,7 +1,7 @@
 # Installation and startup
 
-SciMetaX runs on your computer inside Docker containers. You need Docker, and —
-only for extracting your own documents — Ollama.
+SciMetaX runs on your computer inside Docker containers. You need **Docker** (required), and —
+only for extracting your own documents — **Ollama**. SciMetaX does not run without Docker.
 
 ## 1. Install Docker
 
@@ -13,25 +13,34 @@ only for extracting your own documents — Ollama.
 
 Start Docker and wait until it reports that it is running.
 
-## 2. Unpack this package
+## 2. Download and unpack the package
 
-Unpack the ZIP to any folder you can write to. Avoid a path with unusual characters.
+Download the single package for your computer (from the Releases page) and unpack the ZIP to any
+folder you can write to (avoid a path with unusual characters):
+
+| Your computer | Package |
+|---|---|
+| Apple Silicon Mac (M1–M4) | `SciMetaX-1.0.0-AppleSilicon.zip` |
+| Windows / Linux / Intel Mac | `SciMetaX-1.0.0-Windows-Intel.zip` |
+
+The package already contains the application images in its `images/` folder — you do not download or
+load any image files separately. To verify the download, compare its SHA-256 against the value listed
+on the Releases page.
 
 ## 3. Start the application
 
-Open a terminal in the unpacked folder.
+Open the unpacked folder.
 
-- **Windows (PowerShell):** `.\start.ps1`
-  If scripts are blocked, run once:
+- **Windows:** double-click **`start.bat`**.
+  Advanced: in PowerShell you can run `.\start.ps1`. If scripts are blocked, run once:
   `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` and start again.
-- **macOS / Linux:** `./start.sh`
+- **macOS / Linux:** open a terminal in the folder and run `./start.sh`.
 
-On the first start the script copies `.env.example` to `.env` and loads the application images from
-`images/*.tar` (this takes a minute). When it finishes it prints the address.
+The start script checks that Docker is installed and running, then on the first start copies
+`.env.example` to `.env` and loads the application images from `images/*.tar` (this takes a minute).
+When it finishes it prints the address and opens your browser.
 
-Open **http://127.0.0.1:3000**.
-
-To use a different port, edit `SMS_PORT` in `.env` and start again.
+Open **http://127.0.0.1:3000**. To use a different port, edit `SMS_PORT` in `.env` and start again.
 
 ## 4. Demo Mode (no model needed)
 
@@ -59,15 +68,15 @@ Runs the model on the CPU inside Docker; slower, and it uses several GB of disk 
 
 1. In `.env` switch the Ollama line to the container one (the file explains both).
 2. Start with the model service:
-   - **Windows:** `.\start.ps1 -WithOllama`
+   - **Windows:** `start.bat --with-ollama` (or `.\start.ps1 -WithOllama`)
    - **macOS / Linux:** `./start.sh --with-ollama`
    The first start downloads the model into the container.
 
 ## 6. Stopping
 
-- **Windows:** `.\stop.ps1`  — **macOS / Linux:** `./stop.sh`
+- **Windows:** double-click `stop.bat` (or `.\stop.ps1`)  — **macOS / Linux:** `./stop.sh`
   Stops the application; your uploaded documents and results are kept.
-- Add `--clean` (or `-Clean` on Windows) to also delete all stored data and any downloaded model.
+- Add `--clean` (or `-Clean` in PowerShell) to also delete all stored data and any downloaded model.
 
 ## 7. Updating
 
